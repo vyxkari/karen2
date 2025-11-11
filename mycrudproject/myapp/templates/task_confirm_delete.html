@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delete Task</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .delete-box {
+      background-color: white;
+      border: 2px solid #f8d7da;
+      border-radius: 16px;
+      padding: 30px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    h1 {
+      color: #d00000;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      background-color: #d00000;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      background-color: #f3f3f3;
+      color: #555;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-weight: 600;
+    }
+
+    a:hover {
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="delete-box">
+    <h1>Delete Task</h1>
+    <p>Are you sure you want to delete "{{ task.name }}"?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Yes, delete</button>
+      <a href="{% url 'task_list' %}">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>

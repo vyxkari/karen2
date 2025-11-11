@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ form.instance.pk|yesno:"Edit Task,Add Task" }}</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-box {
+      background-color: white;
+      border: 2px solid #dcd6f7;
+      border-radius: 16px;
+      padding: 30px;
+      width: 320px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    h1 {
+      color: #6c63ff;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    a {
+      margin-top: 10px;
+      display: inline-block;
+      text-decoration: none;
+      color: #6c63ff;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h1>{{ form.instance.pk|yesno:"Edit Task,Add Task" }}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save</button>
+    </form>
+    <a href="{% url 'task_list' %}">Back</a>
+  </div>
+</body>
+</html>

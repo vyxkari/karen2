@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ToDo List</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4ff;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #6c63ff;
+      margin-bottom: 20px;
+    }
+
+    a.add-task {
+      background-color: #6c63ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    li {
+      background-color: white;
+      border: 2px solid #dcd6f7;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    li strong {
+      color: #333;
+    }
+
+    li a {
+      margin-left: 10px;
+      text-decoration: none;
+      color: #6c63ff;
+      font-weight: bold;
+    }
+
+    li a:hover {
+      color: #4834d4;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Tasks</h1>
+  <a href="{% url 'task_create' %}" class="add-task">➕ Add Task</a>
+  <ul>
+    {% for task in tasks %}
+      <li>
+        <strong>{{ task.name }}</strong><br>
+        {{ task.description }}
+        <a href="{% url 'task_update' task.pk %}">✏️</a>
+        <a href="{% url 'task_delete' task.pk %}">🗑️</a>
+      </li>
+    {% empty %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
